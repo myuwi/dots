@@ -22,6 +22,8 @@ in
 {
   programs.zsh.enable = true;
 
+  programs.nix-ld.enable = true;
+
   environment.pathsToLink = [ "/share/nix-direnv" ];
 
   environment.systemPackages = [
