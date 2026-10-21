@@ -70,6 +70,7 @@ return {
       "taplo",
       "tinymist",
       "ts_ls",
+      "tsrs",
       "yamlls",
     },
     ---@type vim.diagnostic.Opts
