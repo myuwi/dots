@@ -9,7 +9,7 @@ let
     ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
-      wrapProgram "$out/bin/osu!" --set PIPEWIRE_LATENCY 128/44100
+      wrapProgram "$out/bin/osu!" --set PIPEWIRE_LATENCY 128/48000
     '';
   };
 in

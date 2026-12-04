@@ -55,6 +55,20 @@
     ];
   };
 
+  services.pipewire.wireplumber.extraConfig."51-at2020-low-latency" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [
+          { "node.name" = "alsa_output.usb-audio-technica_AT2020USB_-00.analog-stereo"; }
+        ];
+        actions.update-props = {
+          "api.alsa.period-size" = 128;
+          "api.alsa.headroom" = 64;
+        };
+      }
+    ];
+  };
+
   services.pipewire.extraConfig.pipewire."99-input-denoising" = {
     "context.modules" = [
       {
