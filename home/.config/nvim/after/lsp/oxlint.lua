@@ -26,9 +26,14 @@ return {
     return vim.lsp.rpc.start({ oxlint_bin_path, "--lsp" }, dispatchers)
   end,
   workspace_required = true,
-  init_options = {
-    settings = {
-      -- typeAware = true,
-    },
-  },
+  before_init = function(init_params, config)
+    local settings = vim.deepcopy(config.settings or {})
+    if
+      settings.typeAware == nil
+      and (util.from_node_modules("tsrs-lint", config.root_dir) or util.from_node_modules("tsgolint", config.root_dir))
+    then
+      settings.typeAware = true
+    end
+    init_params.initializationOptions = { settings = settings }
+  end,
 }
