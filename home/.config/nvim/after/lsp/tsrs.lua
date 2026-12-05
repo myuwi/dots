@@ -15,6 +15,6 @@ return {
     end
   end,
   cmd = function(dispatchers, config)
-    return vim.lsp.rpc.start({ vim.fs.joinpath(config.root_dir, "node_modules/.bin/tsrs"), "--lsp", "--stdio" }, dispatchers)
+    return vim.lsp.rpc.start({ vim.fs.joinpath(config.root_dir, "node_modules/.bin/tsrs"), "--lsp", "-stdio" }, dispatchers)
   end,
 }
