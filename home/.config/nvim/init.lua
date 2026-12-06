@@ -1,6 +1,16 @@
-require("core.autocmds")
-require("core.filetype")
-require("core.options")
-require("core.keymaps")
-require("core.node")
-require("core.lazy")
+vim.loader.enable()
+
+-- Runtime paths
+vim.opt.rtp = {
+  vim.fn.stdpath("config"),
+  vim.fn.stdpath("data") .. "/site",
+  vim.env.VIMRUNTIME,
+  vim.fn.fnamemodify(vim.v.progpath, ":p:h:h") .. "/lib/nvim",
+  vim.fn.stdpath("config") .. "/after",
+}
+vim.opt.packpath = {
+  vim.fn.stdpath("data") .. "/site",
+  vim.env.VIMRUNTIME,
+}
+
+require("pack_hooks")
