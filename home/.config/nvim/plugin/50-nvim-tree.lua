@@ -9,21 +9,6 @@ vim.pack.add({
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-vim.api.nvim_create_autocmd("VimEnter", {
-  group = vim.api.nvim_create_augroup("nvim-tree", { clear = true }),
-  desc = "open nvim-tree on start",
-  callback = function(data)
-    if vim.fn.isdirectory(data.file) == 1 then
-      local nvim_tree_api = require("nvim-tree.api")
-
-      nvim_tree_api.tree.open()
-      vim.cmd("vsplit +enew")
-      vim.cmd("wincmd p")
-      nvim_tree_api.tree.resize()
-    end
-  end,
-})
-
 local prev = { new_name = "", old_name = "" } -- Prevents duplicate events
 vim.api.nvim_create_autocmd("User", {
   pattern = "NvimTreeSetup",
@@ -40,6 +25,11 @@ vim.api.nvim_create_autocmd("User", {
 
 require("nvim-tree").setup({
   sync_root_with_cwd = true,
+  actions = {
+    change_dir = {
+      global = true,
+    },
+  },
   filters = {
     git_ignored = false,
   },
