@@ -1,45 +1,18 @@
 vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
 
----@param bufnr integer
----@param formatters table<string, string[]>
----@return string|nil
-local function find_closest_formatter(bufnr, formatters)
-  local lspconfig_util = require("lspconfig.util")
-  local current_buf_path = vim.api.nvim_buf_get_name(bufnr)
-  local git_root = vim.fs.root(bufnr, ".git")
-  local git_root_len = git_root and git_root:len() or 0
+local function javascript_formatters(bufnr)
+  local conform = require("conform")
+  local git_root = vim.fs.root(bufnr, ".git") or ""
+  local closest, closest_root = "oxfmt", ""
 
-  local path_len = 0
-  local closest_formatter = nil
-
-  for _, formatter in ipairs(formatters) do
-    local formatter_name = formatter[1]
-    local root_files = formatter.root_files
-
-    local root_dir = lspconfig_util.root_pattern(root_files)(current_buf_path)
-
-    if root_dir and root_dir:len() >= git_root_len and root_dir:len() > path_len then
-      path_len = root_dir:len()
-      closest_formatter = formatter_name
+  for _, name in ipairs({ "oxfmt", "prettierd", "biome-check", "deno_fmt" }) do
+    local root = conform.get_formatter_info(name, bufnr).cwd or ""
+    if #root >= #git_root and #root > #closest_root then
+      closest, closest_root = name, root
     end
   end
 
-  return closest_formatter
-end
-
-local function javascript_formatters(bufnr)
-  local project_formatter = find_closest_formatter(bufnr, {
-    { "oxfmt", root_files = { ".oxfmtrc.json", ".oxfmtrc.jsonc" } },
-    { "prettierd", root_files = { ".prettierrc*", "prettier.config.*" } },
-    { "biome-check", root_files = { "biome.json", "biome.jsonc" } },
-    { "deno_fmt", root_files = { "deno.json", "deno.jsonc" } },
-  })
-
-  local formatters = {
-    project_formatter or "oxfmt",
-  }
-
-  return formatters
+  return { closest }
 end
 
 ---@type table<string, function|table>
@@ -92,6 +65,7 @@ require("conform").setup({
   formatters_by_ft = formatters_by_ft,
   formatters = {
     ["biome-check"] = { append_args = { "--indent-style=space" } },
+    deno_fmt = { cwd = require("conform.util").root_file({ "deno.json", "deno.jsonc" }) },
     nufmt = { args = { "--stdin" }, stdin = true },
     shfmt = { prepend_args = { "-i", "2" } },
     qmljsfmt = { command = "qmljsfmt" },
