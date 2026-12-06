@@ -31,7 +31,7 @@ vim.api.nvim_create_autocmd("User", {
     local events = require("nvim-tree.api").events
     events.subscribe(events.Event.NodeRenamed, function(data)
       if prev.new_name ~= data.new_name or prev.old_name ~= data.old_name then
-        data = data
+        prev = data
         Snacks.rename.on_rename_file(data.old_name, data.new_name)
       end
     end)
