@@ -12,7 +12,7 @@ require("lazydev").setup({
   },
 })
 
-local function on_attach(_client, bufnr)
+local function on_attach(bufnr)
   ---@param desc string
   local function opts(desc)
     return { buffer = bufnr, desc = desc, noremap = true, silent = true }
@@ -41,19 +41,13 @@ local function on_attach(_client, bufnr)
   vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts("Rename symbol"))
   vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, opts("Rename symbol"))
   vim.keymap.set("n", "<C-.>", vim.lsp.buf.code_action, opts("Code action"))
-  vim.keymap.set("n", "<leader>gR", "<cmd>LspRestart<CR>", opts("Restart LSP client"))
 end
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
   callback = function(args)
-    local client = vim.lsp.get_client_by_id(args.data.client_id)
-    on_attach(client, args.buf)
+    on_attach(args.buf)
   end,
-})
-
-vim.lsp.config("*", {
-  capabilities = require("blink.cmp").get_lsp_capabilities(),
 })
 
 vim.lsp.enable({

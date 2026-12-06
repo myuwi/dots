@@ -14,11 +14,9 @@ vim.g.markdown_recommended_style = 0
 -- Line numbers
 vim.opt.number = true
 vim.opt.relativenumber = true
--- vim.opt.numberwidth = 4
 vim.opt.signcolumn = "yes"
 
 vim.opt.fillchars:append({
-  -- horiz = " ",
   horizup = " ",
   horizdown = " ",
   vert = " ",
