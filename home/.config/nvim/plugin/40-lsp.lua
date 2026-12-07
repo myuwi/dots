@@ -1,11 +1,9 @@
 vim.pack.add({
   "https://github.com/b0o/schemastore.nvim",
-  "https://github.com/folke/neoconf.nvim",
   "https://github.com/folke/lazydev.nvim",
   "https://github.com/neovim/nvim-lspconfig",
 })
 
-require("neoconf").setup()
 require("lazydev").setup({
   library = {
     { path = "${3rd}/luv/library", words = { "vim%.uv" } },
