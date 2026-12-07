@@ -1,7 +1,7 @@
 vim.pack.add({
   "https://github.com/nvim-lua/plenary.nvim",
-  "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
   "https://github.com/nvim-telescope/telescope.nvim",
+  "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
 })
 
 require("pack_hooks").post_checkout("telescope-fzf-native.nvim", function(data)
@@ -26,7 +26,6 @@ layout_strategies.horizontal_merged = function(picker, max_columns, max_lines, l
   return layout
 end
 
-telescope.load_extension("fzf")
 telescope.setup({
   defaults = {
     file_ignore_patterns = {
@@ -46,6 +45,7 @@ telescope.setup({
     },
   },
 })
+telescope.load_extension("fzf")
 
 vim.keymap.set("n", "<C-p>", builtin.find_files, { desc = "Telescope: Find Files" })
 vim.keymap.set("n", "<leader>pf", builtin.find_files, { desc = "Telescope: Find Files" })
