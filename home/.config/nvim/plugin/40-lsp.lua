@@ -14,8 +14,9 @@ require("lazydev").setup({
 
 local function on_attach(bufnr)
   ---@param desc string
-  local function opts(desc)
-    return { buffer = bufnr, desc = desc, noremap = true, silent = true }
+  ---@param extra? vim.keymap.set.Opts
+  local function opts(desc, extra)
+    return vim.tbl_extend("force", { buffer = bufnr, desc = desc, noremap = true, silent = true }, extra or {})
   end
 
   local function hover()
@@ -36,7 +37,7 @@ local function on_attach(bufnr)
   vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
   vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts("Go to declaration"))
   vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, opts("Go to type definition"))
-  vim.keymap.set("n", "gr", vim.lsp.buf.references, opts("Find references"))
+  vim.keymap.set("n", "gr", vim.lsp.buf.references, opts("Find references", { nowait = true }))
   vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts("Find implementations"))
   vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts("Rename symbol"))
   vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, opts("Rename symbol"))
