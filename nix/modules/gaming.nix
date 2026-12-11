@@ -9,7 +9,10 @@ let
     ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
-      wrapProgram "$out/bin/osu!" --set PIPEWIRE_LATENCY 128/48000
+      wrapProgram "$out/bin/osu!" \
+        --set PIPEWIRE_LATENCY 128/48000 \
+        --set OSU_GRAPHICS_RENDERER veldrid \
+        --set OSU_GRAPHICS_SURFACE vulkan
     '';
   };
 in
