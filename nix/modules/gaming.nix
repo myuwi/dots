@@ -1,21 +1,22 @@
 { pkgs, ... }:
 let
-  osu-lazer-tachyon-bin =
+  osu-lazer-latest-bin =
     (pkgs.osu-lazer-bin.override { nativeWayland = true; }).overrideAttrs
       (old: rec {
-        version = "2026.1211.1-tachyon";
+        version = "2026.1223.1-lazer";
         src = pkgs.fetchurl {
+          name = "osu-${version}.AppImage";
           url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
-          hash = "sha256-AME9rmnjjZidCUU1+AKjrAXl/7uixSxlJ2ZBZFwo4+w=";
+          hash = "sha256-uDmFdTLuzgD3TICGO4f8knu4GDEsbgyJ2XXeD4PomT0=";
         };
         extraInstallCommands = old.extraInstallCommands + ''
           wrapProgram $out/bin/osu! --set OSU_EXTERNAL_UPDATE_STREAM tachyon
         '';
       });
 
-  osu-lazer-tachyon-bin-low-latency = pkgs.symlinkJoin {
-    name = "osu-lazer-tachyon-bin-low-latency";
-    paths = [ osu-lazer-tachyon-bin ];
+  osu-lazer-latest-bin-low-latency = pkgs.symlinkJoin {
+    name = "osu-lazer-latest-bin-low-latency";
+    paths = [ osu-lazer-latest-bin ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram "$out/bin/osu!" \
@@ -37,6 +38,6 @@ in
   programs.steam.enable = true;
 
   environment.systemPackages = [
-    osu-lazer-tachyon-bin-low-latency
+    osu-lazer-latest-bin-low-latency
   ];
 }
